@@ -34,8 +34,9 @@
   <body>
 
     <p>
-      Silverpeas 6 is the new major version of Silverpeas. It replaces definitively the previous 5.x versions.
-      A great work has been done both in its engines that propels Silverpeas as well as in its Web GUI to smooth
+      Silverpeas 6 is a new major version of Silverpeas. It replaces definitively the previous 5.x
+      versions.
+      A great work has been done both in its engines that propels Silverpeas and in its Web GUI to smooth
       the user interaction and to offer a better user experience.
       Silverpeas 6.0 and 6.1 were based upon Java 8, JEE 7, and respectively the application
       server Wildfly 10.1.0 and 18.0.1. Starting with 6.2 and up to 6.4, Silverpeas is based upon Java 11,
@@ -52,6 +53,13 @@
     <p>
       This document is about how to install Silverpeas 6 on a server. However, as alternative, Silverpeas 6 is also available as an official docker image
       in the <a href="https://hub.docker.com/_/silverpeas/">Official Docker Hub Repository</a>.
+    </p>
+
+    <p>
+      We are currently working on a new major version of Silverpeas, Silverpeas 7. This version will
+      be based at least upon Jakarta EE 11 and a lot of changes will be done in its architecture so
+      it won't be compatible to Silverpeas 6 (id est, don't expect to upgrade directly your
+      Silverpeas 6 installation to Silverpeas 7.0.)
     </p>
 
     <section name="Give it a try">
@@ -106,8 +114,8 @@
 
     <section name="Pre-requisite">
       <p>
-        Silverpeas 6 can be automatically deployed on the JEE application server <a href="http://wildfly.org/">Wildfly</a> &gt;= 10.1.0.
-        Nevertheless, we strongly recommend to deploy it on Wildfly ${current_wildfly_version} as this version was tested by ourselves with the current version of Silverpeas.
+        Silverpeas 6 can be automatically deployed on the JEE application server <a href="https://wildfly.org/">Wildfly</a> &gt;= 10.1.0. Nevertheless, we strongly recommend
+        to deploy it on Wildfly ${current_wildfly_version} as this version was tested by ourselves with the current version of Silverpeas.
       </p>
       <p>
         Silverpeas 6 depends on external tools/services to run or to offer a better user experience.
@@ -175,17 +183,18 @@
         </ul>
         <p>
           However we recommend to use PostgreSQL for its great capabilities and flexibilities compared to the others solutions. This is why Silverpeas is pre-configured to run on PostgreSQL 9.x
-          which can be downloaded from <a href="http://www.postgresql.org/download/">here</a>.
+          which can be downloaded from <a href="https://www.postgresql.org/download/">here</a>.
         </p>
         <p>You will have to create a database <code>Silverpeas</code> and a user with administrative rights for this database.
           (The credentials of this user have to be specified in the Silverpeas configuration file; see <a href="#Configuration">the corresponding section</a>.)
-          You may use the tool <a href="http://www.pgadmin.org/download/">pgAdmin</a> which provides a GUI to manage PostgreSQL.
+          You may use the tool <a href="https://www.pgadmin.org/download/">pgAdmin</a> which provides a GUI to manage PostgreSQL.
         </p>
       </subsection>
       <subsection name="LibreOffice">
         <p>
           Silverpeas needs LibreOffice (or OpenOffice.org) to convert documents into various formats (mainly in PDF).
-          For Silverpeas 6.0, this office suite has to be ran as a service in background (daemon in Unix jargon), but no more since Silverpeas 6.1; indeed, since this version, Silverpeas 6 manages itself the execution of LibreOffice as a background service.
+          For Silverpeas 6.0, this office suite has to be executed as a service in background (daemon
+          in Unix jargon), but no more since Silverpeas 6.1; indeed, since this version, Silverpeas 6 manages itself the execution of LibreOffice as a background service.
         </p>
         <p>
           It is a free software (free as freedom) and it can be downloaded <a href="https://fr.libreoffice.org/download/libreoffice-stable/">from its home site</a>.
@@ -253,7 +262,19 @@
             (<a href="https://www.silverpeas.org/files/silverpeas-${installer_stable_version}-wildfly${current_wildfly_release}.zip.asc">the GPG signature of the distribution</a>)
           </dt>
           <dd>
-            <p>The stable version of Silverpeas is built atop of JEE 7, runs in Java 8, and is tested with Wildfly ${current_wildfly_release} that can be directly downloaded from <a href="https://www.silverpeas.org/files/wildfly-${current_wildfly_version}.Final.zip">our web site</a>.</p>
+            <p>The stable version of Silverpeas is built atop of Jakarta EE 10, runs in Java 21, and is
+              tested with Wildfly ${current_wildfly_release} that can be directly downloaded from <a href="https://www.silverpeas.org/files/wildfly-${current_wildfly_version}.Final.zip">our web site</a>.</p>
+          </dd>
+          <dt>
+            <img src="../images/stable_version_icon_32px.png"/>
+            The previous stable version (currently 6.4.10): <a
+              href="https://www.silverpeas.org/files/silverpeas-6.4.10-wildfly26.zip">silverpeas-6.4.10-wildfly26.zip</a>
+            (<a href="https://www.silverpeas.org/files/silverpeas-6.4.10-wildfly26.zip.asc">the GPG signature of the distribution</a>)
+          </dt>
+          <dd>
+            <p>The previous stable version of Silverpeas is built atop of JEE 8, runs in
+              Java 11, and is tested with Wildfly 26.1.3 that can be directly downloaded from <a
+                  href="https://www.silverpeas.org/files/wildfly-6.1.3.Final.zip">our web site</a>.</p>
           </dd>
           <dt>
             <img src="../images/snapshot_version_icon_24px.png"/>
@@ -261,16 +282,19 @@
             (<a href="https://www.silverpeas.org/files/silverpeas-${installer_build_version}-wildfly${next_wildfly_release}.zip.asc">the GPG signature of the distribution</a>)
           </dt>
           <dd>
-            <p>The build version of Silverpeas is built atop of JEE 8, runs in Java 11 (and not anymore in Java 8), and is tested with Wildfly ${next_wildfly_version} that can be directly downloaded from <a href="https://www.silverpeas.org/files/wildfly-${next_wildfly_version}.Final.zip">our web site</a>.</p>
+            <p>The build version of Silverpeas is built atop of Jakarta EE 10, runs in Java 21 (and
+              not anymore in Java 11), and is tested with Wildfly ${next_wildfly_version} that can
+              be directly downloaded from <a href="https://www.silverpeas.org/files/wildfly-${next_wildfly_version}.Final.zip">our web site</a>.</p>
           </dd>
         </dl>
         <blockquote title="Warning">
         <h5>Warning</h5>
-        The next version of Silverpeas will be based upon the Apache Jackrabbit
+        Since Silverpeas 6.4, the JCR used in Silverpeas is based upon the Apache Jackrabbit
         Oak implementation of the JCR and not anymore on the Apache Jackrabbit 2. So, the following
-        requirements have to be satisfied for your existing Silverpeas:
+        requirements have to be satisfied for Silverpeas distribution anterior to 6.4:
         <ul>
-          <li>Don't update the version of Silvepreas: the distribution archive of <i>silverpeas-${installer_build_version}-wildfly${next_wildfly_release}.zip</i> has to be get and used instead.</li>
+          <li>Don't update the version of Silvepreas: the distribution archive of
+          <i>silverpeas-6.4.10-wildfly${next_wildfly_release}.zip</i> has to be got and used instead.</li>
           <li>Migrate your JCR repository to Jackrabbit Oak: for doing, fetch the <a href="https://repo1.maven.org/maven2/org/apache/jackrabbit/oak-upgrade/1.50.0/oak-upgrade-1.50.0.jar">oak-upgrade-1.50.0.jar</a> tool
             and follow the instructions in the <a href="https://jackrabbit.apache.org/oak/docs/migration.html">migration guide</a></li>
         </ul>
@@ -304,7 +328,7 @@ gpg --verify silverpeas-${installer_stable_version}-wildfly${current_wildfly_rel
       <subsection name="Proxy configuration">
         <p>
           The installation process starts by downloading from our <a href="https://www.silverpeas.org/nexus/">Nexus Repository Manager</a> the different software components that made up Silverpeas.
-          Hence, an access to the Internet is required, so if you are behind a proxy, you have to define correctly its properties for the installer.
+          Hence, access to the Internet is required, so if you are behind a proxy, you have to define correctly its properties for the installer.
         </p>
         <p>
           Because the Silverpeas build life-cycle is managed with Maven (Nexus is a repository of Maven artifacts, id est software bundles), the installation program accesses the repository
@@ -327,8 +351,8 @@ gpg --verify silverpeas-${installer_stable_version}-wildfly${current_wildfly_rel
   ...
 </settings>]]></source>
         <p>
-          For a complete configuration description, see this <a href="http://maven.apache.org/guides/mini/guide-proxies.html">Maven documentation page</a>.
-          For a complete description of each parameter see <a href="http://maven.apache.org/ref/3.0.1/maven-settings/settings.html#proxy">Maven Settings.xml configuration page</a>.
+          For a complete configuration description, see this <a href="https://maven.apache.org/guides/mini/guide-proxies.html">Maven documentation page</a>.
+          For a complete description of each parameter see <a href="https://maven.apache.org/ref/3.10.3/maven-settings/settings.html#proxy">Maven Settings.xml configuration page</a>.
         </p>
       </subsection>
       <subsection name="Configuration">
@@ -422,24 +446,6 @@ DB_NAME = the name of the database if otherwise than Silverpeas]]></source>
         <p>
           Once started, you can access Silverpeas through the following url: <a href="http://localhost:8000/silverpeas">http://localhost:8000/silverpeas</a>
           and by using the default credentials <code>SilverAdmin/SilverAdmin</code>.
-          <!-- Google Code for SuiviSilverpeas Conversion Page -->
-          <script type="text/javascript">
-            /* <![CDATA[ */
-              var google_conversion_id = 1067623059;
-              var google_conversion_language = "en";
-              var google_conversion_format = "3";
-              var google_conversion_color = "ffffff";
-              var google_conversion_label = "wINQCMmd4AEQk8WK_QM";
-              var google_conversion_value = 0;
-              /* ]]> */
-          </script>
-          <script type="text/javascript" src="http://www.googleadservices.com/pagead/conversion.js">
-          </script>
-          <noscript>
-            <div style="display:inline;">
-              <img height="1" width="1" style="border-style:none;" alt="" src="https://www.googleadservices.com/pagead/conversion/1067623059/?label=wINQCMmd4AEQk8WK_QM&amp;guid=ON&amp;script=0"/>
-            </div>
-          </noscript>
         </p>
       </subsection>
     </section>
