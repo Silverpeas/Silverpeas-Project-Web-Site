@@ -59,7 +59,7 @@
       demonstration platform <a href="https://enjoy.silverpeas.com">Enjoy Silverpeas!</a>
     </p>
     <p>
-      In the case you're comfortable with Docker, you have also an another way to give a try of
+      In the case you're comfortable with Docker, you have also another way to give a try of
       Silverpeas by pulling and running our dedicated Silverpeas
       <a href="https://hub.docker.com/r/silverpeas/silverpeas-test">Docker image for testing</a>.
     </p>
@@ -114,12 +114,21 @@
       </p>
       <subsection name="Java">
         <p>
-          Silverpeas 6.0 and 6.1 requires Java SE Development Kit (JDK) version 8 to run, which can be downloaded <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html#jdk">from Oracle</a>
+          Silverpeas 6.0 and 6.1 requires Java SE Development Kit (JDK) version 8 to run, which can
+          be downloaded <a href="https://www.oracle.com/technetwork/java/javase/downloads/index.html#jdk">from Oracle</a>
           or <a href="http://openjdk.java.net/install/index.html">from OpenJDK</a>. Don't forget to set up the environment variable <code>JAVA_HOME</code> with the path of the installation directory of Java.
         </p>
         <p>
-          Silverpeas 6.2 and above requires Java SE Development Kit (JDK) version 11 to run, which can be downloaded <a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html#jdk">from Oracle</a>
-          or <a href="http://openjdk.java.net/install/index.html">from OpenJDK</a>. Don't forget to set up the environment variable <code>JAVA_HOME</code> with the path of the installation directory of Java.
+          Silverpeas 6.2 to 6.4 requires Java SE Development Kit (JDK) version 11 to run, which
+          can be downloaded <a href="https://www.oracle.com/technetwork/java/javase/downloads/index.html#jdk">from Oracle</a>
+          or <a href="https://openjdk.java.net/install/index.html">from OpenJDK</a>. Don't forget to
+          set up the environment variable <code>JAVA_HOME</code> with the path of the installation directory of Java.
+        </p>
+        <p>
+          Silverpeas 6.5 and above requires Java SE Development Kit (JDK) version 21 to run, which
+          can be downloaded <a href="https://www.oracle.com/technetwork/java/javase/downloads/index.html#jdk">from Oracle</a>
+          or <a href="https://openjdk.java.net/install/index.html">from OpenJDK</a>. Don't forget to
+          set up the environment variable <code>JAVA_HOME</code> with the path of the installation directory of Java.
         </p>
       </subsection>
       <subsection name="Wildfly">
@@ -130,7 +139,7 @@
         </p>
         <ul>
           <li><strong>From our own Web site</strong>: <a href="https://www.silverpeas.org/files/wildfly-${current_wildfly_version}.Final.zip">Wildfly ${current_wildfly_version}</a></li>
-          <li><strong>From the official Wildfly Project Web site</strong>: <a href="http://wildfly.org/downloads/">Wildfly downloads page</a></li>
+          <li><strong>From the official Wildfly Project Web site</strong>: <a href="https://wildfly.org/downloads/">Wildfly downloads page</a></li>
         </ul>
         <p>
           Once a Widfly or a JBoss EAP distribution downloaded, please unzip it into the location you want Wildfly/JBoss to be installed and then set up the environment variable <code>JBOSS_HOME</code>
@@ -183,26 +192,34 @@
       </subsection>
       <subsection name="ImageMagick">
         <p>
-          Silverpeas uses the image handling tool suite <a href="http://www.imagemagick.org/script/index.php">ImageMagick</a> to render the preview of documents and to resize images used in Web pages.
+          Silverpeas uses the image handling tool suite <a href="https://www.imagemagick.org/">ImageMagick</a> to render the preview of documents and to resize images used in Web pages.
         </p>
-        <p>It is a free software (free as freedom) and it can be downloaded <a href="http://www.imagemagick.org/script/binary-releases.php">from this page</a></p>
+        <p>It is a free software (free as freedom) and it can be downloaded <a href="https://www.imagemagick.org/download">from this page</a></p>
       </subsection>
       <subsection name="SWFTools, Ghostscript and Pdf2Json">
         <p>
-          Whereas not required to run and to use Silverpeas, we <em>recommend strongly</em> to install the SWFTools tool suite to enhance the user experience with Silverpeas.
-          It is used by Silverpeas to preview and to visualize any document content (whatever the document format).
-          It depends on the Ghostscript software so you have also to install it.
+          <strong>These tools are only required if you use the commercial distribution of
+          <a href="https://flexpaper.devaldi.com/">FlexPaper</a></strong>, that is to say when the
+          property <code>flexpaper.licenseKey</code> is set in the Silverpeas configuration. Since
+          Silverpeas 6.1, the documents are displayed by default with the embedded PDF viewer, which
+          requires none of them. In that case, you can skip this section.
         </p>
         <p>
-          Pdf2Json is another tool, developed and provided by <a href="http://flexpaper.devaldi.com/">FlexPaper</a>. It is used by Silverpeas to split a large document into smaller pieces
-          in order to be processed more efficiently by FlexPaper (that is used in the visualization of document content).
+          With FlexPaper, the SWFTools tool suite is used by Silverpeas to convert the documents to
+          visualize into the format expected by the viewer. It depends on the Ghostscript software so
+          you have also to install it.
         </p>
         <p>
-          They are all free softwares (free as freedom) and they can be downloaded from:
+          Pdf2Json is another tool, developed and provided by FlexPaper. It is used by Silverpeas to
+          split a large document into smaller pieces in order to be processed more efficiently by
+          FlexPaper, and to enable the search in the content of the document.
+        </p>
+        <p>
+          They are all free software programs (free as freedom) and they can be downloaded from:
         </p>
         <ul>
-          <li><strong>Ghostscript</strong>: <a href="http://www.ghostscript.com/download/">http://www.ghostscript.com/download/</a></li>
-          <li><strong>SWFTools</strong>: <a href="http://www.swftools.org/download.html">http://www.swftools.org/download.html</a></li>
+          <li><strong>Ghostscript</strong>: <a href="https://www.ghostscript.com/download/">https://www.ghostscript.com/download/</a></li>
+          <li><strong>SWFTools</strong>: <a href="https://github.com/swftools/swftools">https://github.com/swftools/swftools</a></li>
           <li><strong>Pdf2Json</strong>: <a href="https://github.com/flexpaper/pdf2json/releases">https://github.com/flexpaper/pdf2json/releases</a></li>
         </ul>
         <p>
